@@ -421,7 +421,7 @@ sndBtn.addEventListener('click',function(e){
   if(soundOn){ sndBtn.classList.remove('off'); sndBtn.setAttribute('aria-label','كتم الصوت'); unlockAudio(); playPour(); }
   else { sndBtn.classList.add('off'); sndBtn.setAttribute('aria-label','تشغيل الصوت'); try{ sfx.pause(); }catch(err){} }
 });
-function S(n){document.body.classList.add('s'+n);}
+function S(n){document.body.classList.add('s'+n); if(n>1) document.body.classList.remove('s1');}
 function start(){
   if(started) return; started=true; unlockAudio(); S(2);
   timers.push(setTimeout(function(){S(3);},650));
@@ -484,6 +484,7 @@ window.__jump=function(n){
   timers.forEach(clearTimeout); timers=[]; seqDone=(n>=7);
   document.body.classList.remove('s1','s2','s3','s4','s5','s6','s7');
   for(var i=1;i<=n;i++) S(i);
+  if(n>1) document.body.classList.remove('s1');
   started=(n>1);
 };
 window.__openGrid=openGrid; window.__openDetail=openDetail;
