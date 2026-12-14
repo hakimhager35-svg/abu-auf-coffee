@@ -6,12 +6,13 @@
     <title>أبو عوف — من الحبة للفنجان</title>
     <meta name="theme-color" content="#080604" />
     <meta name="description" content="رحلة من الحبة للفنجان عبر ستة أنواع من قهوة أبو عوف." />
-    <style>
-      .auf-canvas { position: absolute; inset: 0; display: block; z-index: 0; }
-      .auf-scroll { position: relative; z-index: 2; }
-    </style>
     <script type="module" crossorigin src="./index-SQ4K5ktc.js"></script>
     <link rel="stylesheet" crossorigin href="./index-BYBLemzR.css">
+    <style>
+      .auf-root > canvas.auf-canvas { position: absolute; inset: 0; display: block; z-index: 0; }
+      html body .auf-root .auf-scroll { position: relative; z-index: 2; }
+      .auf-root .auf-copy, .auf-root .auf-top, .auf-root .auf-thread { z-index: 4; }
+    </style>
   </head>
   <body>
     <div id="root"></div>
