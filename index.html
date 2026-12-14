@@ -1,24 +1,228 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>أبو عوف — من الحبة للفنجان</title>
-    <meta name="theme-color" content="#080604" />
-    <meta name="description" content="رحلة من الحبة للفنجان عبر ستة أنواع من قهوة أبو عوف." />
-    <script type="module" crossorigin src="./index-CjOANGV8.js"></script>
-    <link rel="stylesheet" crossorigin href="./index-BUKhDu4p.css">
-    <style>
-      html body .auf-root .auf-stage { background: transparent !important; }
-      html body .auf-root .auf-track { background: transparent !important; }
-      .auf-root > canvas.auf-canvas { position: absolute; inset: 0; display: block; z-index: 0; }
-      html body .auf-root .auf-scroll { position: relative; z-index: 2; }
-      html body .auf-root .auf-stage { height: 100vh !important; height: 100dvh !important; }
-      html body .auf-root .auf-copy { bottom: 7% !important; z-index: 4 !important; }
-      html body .auf-root .auf-top { z-index: 5 !important; }
-    </style>
-  </head>
-  <body>
-    <div id="root"></div>
-  </body>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080604">
+<title>قهوة أبو عوف</title>
+<style>
+@font-face{font-family:Cairo;src:url(cairo-900-arabic-BW4_w4rE.woff2) format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:Anton;src:url(anton-400-latin-BbqyLdY8.woff2) format("woff2");font-weight:400;font-display:swap}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#080604;color:#F3E8D6;overflow:hidden;-webkit-tap-highlight-color:transparent;user-select:none}
+.stage{position:fixed;inset:0;overflow:hidden;background:#080604;cursor:pointer;touch-action:manipulation}
+.world{position:absolute;inset:0;transform:scale(1);transition:transform 1.8s cubic-bezier(.2,.7,.2,1)}
+body.s2 .world{transform:scale(1.04)}
+
+/* ---------- the shot ---------- */
+.shot{position:absolute;inset:0;overflow:hidden;opacity:0;transition:opacity 1.2s ease}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;
+  transform-origin:62% 22%;transform:scale(2.7);
+  filter:blur(18px) saturate(.85) brightness(.85);
+  transition:transform 2s cubic-bezier(.16,.72,.18,1),filter 2s ease}
+body.s3 .shot{opacity:1}
+body.s3 .shot img{transform:scale(1.85);filter:blur(0) saturate(1.02) brightness(1)}
+body.s4 .shot img{transform:scale(1);transition-duration:2.8s}
+body.s5 .shot img{transform:scale(1.08);transition-duration:3.6s;transition-timing-function:linear}
+
+.dim{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(8,6,4,.5),rgba(8,6,4,.86));opacity:0;transition:opacity 1.7s ease;pointer-events:none}
+body.s5 .dim{opacity:1}
+.vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 44%,rgba(0,0,0,0) 38%,rgba(0,0,0,.55) 78%,rgba(0,0,0,.86) 100%)}
+.grain{position:absolute;inset:-20%;pointer-events:none;opacity:.05;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ---------- bean ---------- */
+.pool{position:absolute;left:50%;top:50%;width:130vmin;height:130vmin;transform:translate(-50%,-50%);
+  background:radial-gradient(circle,rgba(255,168,96,.17),rgba(255,140,70,.055) 40%,rgba(255,140,70,0) 66%);opacity:0;transition:opacity 1.6s ease}
+body.s1 .pool{opacity:1}
+
+.beanwrap{position:absolute;left:50%;top:50%;width:100%;height:100%;transform:translate(-50%,-50%);pointer-events:none}
+.beanwrap>div{position:absolute;left:50%;top:50%}
+.halo{width:88vmin;height:88vmin;transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(circle,rgba(255,176,104,.22),rgba(255,150,80,.06) 42%,rgba(255,150,80,0) 66%);
+  opacity:0;animation:halo 3.4s ease-in-out infinite}
+body:not(.s1) .halo{animation:none;opacity:0}
+@keyframes halo{0%{opacity:.25;transform:translate(-50%,-50%) scale(.86)}70%{opacity:.6;transform:translate(-50%,-50%) scale(1.06)}100%{opacity:.25;transform:translate(-50%,-50%) scale(.86)}}
+
+.bean{width:31vmin;max-width:215px;transform:translate(-50%,-50%);animation:breathe 4.2s ease-in-out infinite alternate}
+body:not(.s1) .bean{animation:none}
+@keyframes breathe{from{transform:translate(-50%,-50%) scale(1)}to{transform:translate(-50%,-50%) scale(1.045)}}
+.beansvg{display:block;width:100%;height:auto;overflow:visible;transform:rotate(-16deg);filter:drop-shadow(0 22px 46px rgba(0,0,0,.8))}
+.half{transform-box:view-box;transform-origin:100px 130px;transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .85s ease .1s}
+body.s2 .half.l{transform:translate(-34px,-18px) rotate(-16deg) scale(1.07);opacity:0}
+body.s2 .half.r{transform:translate(34px,18px) rotate(14deg) scale(1.07);opacity:0}
+body.s3 .bean,body.s4 .bean,body.s5 .bean{opacity:0;transition:opacity .6s ease}
+
+.core{width:76vmin;height:76vmin;transform:translate(-50%,-50%) scale(.2);border-radius:50%;
+  background:radial-gradient(circle,rgba(255,244,222,.98),rgba(255,168,80,.55) 34%,rgba(255,120,30,0) 68%);
+  opacity:0;filter:blur(8px)}
+body.s2 .core{animation:coreout 1s ease forwards}
+@keyframes coreout{0%{opacity:0;transform:translate(-50%,-50%) scale(.2)}22%{opacity:.95;transform:translate(-50%,-50%) scale(.9)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.6)}}
+
+.flash{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;opacity:0;
+  background:radial-gradient(circle at 50% 50%,#fff2de,rgba(255,206,150,.55) 32%,rgba(255,180,110,0) 66%)}
+body.s2 .flash{animation:fl 1s ease-out}
+@keyframes fl{0%{opacity:0}12%{opacity:.9}100%{opacity:0}}
+
+.dust{position:absolute;left:50%;top:50%;width:3px;height:3px;border-radius:50%;background:#ffd6a6;opacity:0;
+  box-shadow:0 0 7px rgba(255,196,140,.95)}
+body.s2 .dust{animation:burst 1s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes burst{0%{transform:translate(-50%,-50%) scale(.7);opacity:0}16%{opacity:.95}
+  100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.2);opacity:0}}
+
+.steam{position:absolute;left:50%;top:34%;width:46vmin;height:56vmin;transform:translate(-50%,0);
+  background:radial-gradient(ellipse at 50% 72%,rgba(255,242,228,.17),rgba(255,242,228,0) 62%);
+  filter:blur(16px);opacity:0;transition:opacity 1.8s ease;pointer-events:none}
+body.s4 .steam{opacity:1;animation:steam 7s ease-in-out infinite alternate}
+@keyframes steam{from{transform:translate(-50%,0) scale(1)}to{transform:translate(-50%,-7%) scale(1.14)}}
+
+/* ---------- brand ---------- */
+.brand{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.4vmin;
+  opacity:0;transform:translateY(16px);transition:opacity 1.4s ease .35s,transform 1.4s ease .35s;pointer-events:none}
+body.s5 .brand{opacity:1;transform:none}
+.brand .logo{height:12vmin;max-height:80px;width:auto;filter:sepia(.16) brightness(1.03) opacity(.96)}
+.brand .rule{width:15vmin;height:1px;background:linear-gradient(90deg,rgba(243,232,214,0),rgba(243,232,214,.65),rgba(243,232,214,0))}
+.brand .cap{font-family:Anton,Impact,sans-serif;font-size:2.5vmin;letter-spacing:.36em;color:rgba(243,232,214,.82);text-transform:uppercase}
+.brand .ar{font-family:Cairo,sans-serif;font-weight:900;font-size:5vmin;color:#F3E8D6;direction:rtl;line-height:1.1}
+
+/* ---------- bean button ---------- */
+.beanbtn{position:absolute;left:50%;bottom:8vh;transform:translate(-50%,12px);width:54vw;max-width:220px;aspect-ratio:200/120;
+  background:none;border:0;padding:0;opacity:0;pointer-events:none;cursor:pointer;
+  transition:opacity .9s ease,transform .9s ease}
+body.s6 .beanbtn{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.beanbtn svg{width:100%;height:100%;display:block;filter:drop-shadow(0 12px 28px rgba(232,145,60,.4))}
+.beanbtn span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-family:Cairo,sans-serif;font-weight:900;font-size:3.3vmin;color:#180c03;direction:rtl}
+</style>
+</head>
+<body class="s1">
+<div class="stage">
+  <div class="world">
+    <div class="shot"><img src="04-pour-BW8wiJPf.jpg" alt=""></div>
+    <div class="steam"></div>
+    <div class="dim"></div>
+    <div class="pool"></div>
+
+    <div class="beanwrap">
+      <div class="halo"></div>
+      <div class="core"></div>
+      <div class="bean">
+        <svg class="beansvg" viewBox="0 0 200 260" aria-hidden="true">
+          <defs>
+            <radialGradient id="bg" cx="36%" cy="26%" r="88%">
+              <stop offset="0" stop-color="#ab7440"/>
+              <stop offset=".26" stop-color="#7c4c23"/>
+              <stop offset=".6" stop-color="#482611"/>
+              <stop offset="1" stop-color="#1a0c05"/>
+            </radialGradient>
+            <radialGradient id="sp" cx="50%" cy="50%" r="50%">
+              <stop offset="0" stop-color="#ffe3c0" stop-opacity=".6"/>
+              <stop offset=".55" stop-color="#ffcb92" stop-opacity=".16"/>
+              <stop offset="1" stop-color="#ffcb92" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ffd3a2" stop-opacity=".85"/>
+              <stop offset=".45" stop-color="#ff9c4f" stop-opacity=".22"/>
+              <stop offset="1" stop-color="#ff9c4f" stop-opacity="0"/>
+            </linearGradient>
+            <filter id="soft"><feGaussianBlur stdDeviation="3.2"/></filter>
+            <filter id="soft2"><feGaussianBlur stdDeviation="1.5"/></filter>
+            <filter id="grain" x="-10%" y="-10%" width="120%" height="120%">
+              <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" seed="7"/>
+              <feColorMatrix type="saturate" values="0"/>
+              <feComponentTransfer><feFuncA type="linear" slope=".5"/></feComponentTransfer>
+              <feComposite in2="SourceGraphic" operator="in"/>
+            </filter>
+            <clipPath id="beanclip"><ellipse cx="100" cy="130" rx="74" ry="106"/></clipPath>
+            <clipPath id="clipL"><path d="M100,20 C118,80 82,180 100,240 L0,270 L0,0 Z"/></clipPath>
+            <clipPath id="clipR"><path d="M100,20 C118,80 82,180 100,240 L200,270 L200,0 Z"/></clipPath>
+            <g id="body">
+              <ellipse cx="100" cy="130" rx="74" ry="106" fill="url(#bg)"/>
+              <ellipse cx="100" cy="130" rx="72" ry="104" fill="none" stroke="url(#rim)" stroke-width="4" filter="url(#soft)" opacity=".85"/>
+              <ellipse cx="70" cy="76" rx="25" ry="42" fill="url(#sp)" transform="rotate(-18 70 76)"/>
+              <ellipse cx="132" cy="196" rx="30" ry="42" fill="#000" opacity=".26" filter="url(#soft)"/>
+              <path d="M100,22 C119,82 81,180 100,238" fill="none" stroke="#100701" stroke-width="11" stroke-linecap="round" opacity=".92" filter="url(#soft2)"/>
+              <path d="M104,24 C123,84 85,180 104,236" fill="none" stroke="#bd7f47" stroke-width="3" stroke-linecap="round" opacity=".3" filter="url(#soft2)"/>
+            </g>
+          </defs>
+          <g clip-path="url(#beanclip)">
+            <g class="half l"><use href="#body" clip-path="url(#clipL)"/></g>
+            <g class="half r"><use href="#body" clip-path="url(#clipR)"/></g>
+            <ellipse cx="100" cy="130" rx="74" ry="106" fill="#000" filter="url(#grain)" opacity=".55"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="flash"></div>
+    <div class="vignette"></div>
+    <div class="grain"></div>
+
+    <div class="brand">
+      <img class="logo" src="https://www.abuauf.com/images/logo.png" alt="Abu Auf">
+      <div class="rule"></div>
+      <div class="ar">قهوة أبو عوف</div>
+      <div class="cap">Turkish Coffee</div>
+    </div>
+
+    <button class="beanbtn" aria-label="من الأول">
+      <svg viewBox="0 0 200 120" aria-hidden="true">
+        <defs>
+          <linearGradient id="btn" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#f0a052"/>
+            <stop offset=".55" stop-color="#e8913c"/>
+            <stop offset="1" stop-color="#cf7a2c"/>
+          </linearGradient>
+        </defs>
+        <g transform="rotate(-10 100 60)">
+          <ellipse cx="100" cy="60" rx="86" ry="50" fill="url(#btn)"/>
+          <ellipse cx="76" cy="42" rx="34" ry="16" fill="#fff" opacity=".18"/>
+          <path d="M100,14 C86,40 114,80 100,106" fill="none" stroke="#2a1405" stroke-width="5" stroke-linecap="round" opacity=".5"/>
+        </g>
+      </svg>
+      <span>من الأول</span>
+    </button>
+  </div>
+</div>
+<script>
+(function(){
+  var stage=document.querySelector('.stage');
+  var wrap=document.querySelector('.beanwrap');
+  for(var i=0;i<16;i++){
+    var s=document.createElement('i');
+    s.className='dust';
+    var a=Math.random()*Math.PI*2, d=90+Math.random()*150;
+    s.style.setProperty('--dx',(Math.cos(a)*d).toFixed(1)+'px');
+    s.style.setProperty('--dy',(Math.sin(a)*d*1.25).toFixed(1)+'px');
+    s.style.animationDelay=(Math.random()*.12).toFixed(2)+'s';
+    wrap.appendChild(s);
+  }
+  var started=false, timers=[];
+  function S(n){document.body.classList.add('s'+n);}
+  function start(){
+    if(started) return; started=true;
+    S(2);
+    timers.push(setTimeout(function(){S(3);},700));
+    timers.push(setTimeout(function(){S(4);},2600));
+    timers.push(setTimeout(function(){S(5);},5900));
+    timers.push(setTimeout(function(){S(6);},7400));
+  }
+  function reset(){
+    timers.forEach(clearTimeout); timers=[]; started=false;
+    document.body.className='s1';
+    void document.body.offsetWidth;
+  }
+  stage.addEventListener('click',function(e){
+    if(e.target.closest('.beanbtn')){ reset(); setTimeout(start,420); return; }
+    if(!started) start();
+  });
+  window.__jump=function(n){
+    timers.forEach(clearTimeout); timers=[];
+    document.body.className='';
+    for(var i=1;i<=n;i++) S(i);
+    started=(n>1);
+  };
+})();
+</script>
+</body>
 </html>
