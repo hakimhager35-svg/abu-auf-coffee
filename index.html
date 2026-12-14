@@ -50,19 +50,19 @@ body.s5 .dim{opacity:1}
 body:not(.s1) .halo{animation:none;opacity:0}
 @keyframes halo{0%{opacity:.22;transform:translate(-50%,-50%) scale(.86)}70%{opacity:.55;transform:translate(-50%,-50%) scale(1.06)}100%{opacity:.22;transform:translate(-50%,-50%) scale(.86)}}
 
-.core{width:52vmin;height:52vmin;transform:translate(-50%,-50%) scale(.2);border-radius:50%;z-index:-1;
-  background:radial-gradient(circle,rgba(255,226,186,.9),rgba(255,150,60,.4) 32%,rgba(255,110,20,0) 66%);
-  opacity:0;filter:blur(10px)}
-body.s2 .core{animation:coreout 1s ease forwards}
-@keyframes coreout{0%{opacity:0;transform:translate(-50%,-50%) scale(.2)}24%{opacity:.9;transform:translate(-50%,-50%) scale(.8)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.5)}}
+.core{width:62vmin;height:62vmin;transform:translate(-50%,-50%) scale(.2);border-radius:50%;
+  background:radial-gradient(circle,rgba(255,248,232,1),rgba(255,182,92,.8) 26%,rgba(255,120,24,.28) 48%,rgba(255,110,20,0) 68%);
+  opacity:0;filter:blur(9px)}
+body.s2 .core{animation:coreout 1.35s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes coreout{0%{opacity:0;transform:translate(-50%,-50%) scale(.15)}18%{opacity:1;transform:translate(-50%,-50%) scale(.62)}55%{opacity:.75;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.45)}}
 
-.bean{width:37vmin;max-width:245px;transform:translate(-50%,-50%);animation:breathe 4.2s ease-in-out infinite alternate}
+.bean{width:40vmin;max-width:258px;transform:translate(-50%,-50%);animation:breathe 4.2s ease-in-out infinite alternate}
 body:not(.s1) .bean{animation:none}
 @keyframes breathe{from{transform:translate(-50%,-50%) scale(1)}to{transform:translate(-50%,-50%) scale(1.05)}}
 .beansvg{display:block;width:100%;height:auto;overflow:visible;transform:rotate(-15deg);filter:drop-shadow(0 24px 52px rgba(0,0,0,.85))}
 .half{transform-box:view-box;transform-origin:100px 130px;transition:transform .95s cubic-bezier(.2,.8,.2,1),opacity .9s ease .1s}
-body.s2 .half.l{transform:translate(-38px,-22px) rotate(-17deg) scale(1.06);opacity:0}
-body.s2 .half.r{transform:translate(38px,22px) rotate(15deg) scale(1.06);opacity:0}
+body.s2 .half.l{transform:translate(-46px,-26px) rotate(-19deg) scale(1.07);opacity:0}
+body.s2 .half.r{transform:translate(46px,26px) rotate(17deg) scale(1.07);opacity:0}
 body.s3 .bean,body.s4 .bean,body.s5 .bean{opacity:0;transition:opacity .5s ease}
 
 .flash{position:absolute;inset:0;z-index:4;pointer-events:none;mix-blend-mode:screen;opacity:0;
@@ -70,8 +70,8 @@ body.s3 .bean,body.s4 .bean,body.s5 .bean{opacity:0;transition:opacity .5s ease}
 body.s2 .flash{animation:fl 1s ease-out}
 @keyframes fl{0%{opacity:0}14%{opacity:.55}100%{opacity:0}}
 
-.dust{position:absolute;left:50%;top:50%;width:3px;height:3px;border-radius:50%;background:#ffd6a6;opacity:0;
-  box-shadow:0 0 7px rgba(255,196,140,.95)}
+.dust{position:absolute;left:50%;top:50%;width:4px;height:4px;border-radius:50%;background:#ffe1b8;opacity:0;
+  box-shadow:0 0 9px rgba(255,200,150,1)}
 body.s2 .dust{animation:burst 1s cubic-bezier(.2,.7,.3,1) forwards}
 @keyframes burst{0%{transform:translate(-50%,-50%) scale(.7);opacity:0}16%{opacity:.9}
   100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.2);opacity:0}}
